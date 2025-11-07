@@ -1,0 +1,14 @@
+-- ~/.config/nvim/lua/plugins/lsp/deno.lua
+--
+-- local lspconfig = require("lspconfig")
+--
+-- lspconfig.denols.setup({
+--   on_attach = function(client, bufnr)
+--     -- Customize the on_attach function here, if needed
+--   end,
+--   root_dir = lspconfig.util.root_pattern("deno.json", "deno.jsonc", ".git"),
+--   init_options = {
+--     lint = true,
+--     unstable = true,
+--   },
+-- })

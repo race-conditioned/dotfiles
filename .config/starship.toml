@@ -1,0 +1,149 @@
+# ~/.config/starship.toml
+add_newline = true
+
+format = """
+[](bold #1793d1)$username$directory$golang$nodejs$python$git_branch$git_status$git_commit$custom$cmd_duration
+$character"""
+
+[directory]
+truncation_length = 4
+truncate_to_repo = false
+style = "bold #555555"
+read_only = " "
+format = "[$path]($style)"
+
+[git_branch]
+symbol = ""
+format = " [$symbol $branch(:$remote_branch)]($style)"
+style = "bold #f25f43"
+
+[git_status]
+style = "yellow"
+format = ' [${ahead_behind}${staged_count}${modified_count}${untracked_count}]($style)'
+# optional icons
+staged = ""
+modified = ""
+untracked = ""
+ahead = "↑${count}"
+behind = "↓${count}"
+
+[golang]
+symbol = " "
+style = "#86D4DE"
+format = " [$symbol($version)]($style)"
+
+[username]
+show_always = true
+style_user = "fg:#1793d1"
+format = " [|$user@resolve|]($style)"
+
+# [custom.user]
+# description = "Show current Git username from git config"
+# command = "whoami | { read var1 ; echo \\|$var1\\| ; }"
+# when = "true"
+# format = " [$output](fg:#11aaff)"
+
+
+[custom.git_commit]
+description = "Show last commit summary"
+command = "git log -1 --pretty=format:'%h %s' | awk '{ if (length($0) > 50) print substr($0, 1, 50) \"…\"; else print }'"
+when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1"
+format = " [ $output](fg:#555555)"
+
+
+
+[nodejs]
+symbol = " "
+style = "green"
+format = " [$symbol($version)]($style)"
+
+[python]
+symbol = " "
+style = "yellow"
+format = " [$symbol($version)]($style)"
+
+[cmd_duration]
+min_time = 0
+show_milliseconds = true
+format = "[ $duration](bold #555555)"
+
+[character]
+success_symbol = "[❯](bold #555555)"
+error_symbol = "[❯](bold #cc2222)"
+vicmd_symbol = "[❮](bold purple)"
+
+[directory.substitutions]
+"Documents" = " 🗁 "
+"Downloads" = "  "
+"Music" = "   "
+"Pictures" = "  "
+"shipped" = " ⛵ "
+"projects" = "   "
+".config" = " ⚙ "
+"work" = " $ "
+
+#[░▒▓](#a3aed2)\
+# format = """
+# [  ](bg:#a3aed2 fg:#090c0c)\
+# [](bg:#769ff0 fg:#a3aed2)\
+# $directory\
+# [](fg:#769ff0 bg:#394260)\
+# $git_branch\
+# $git_status\
+# [](fg:#394260 bg:#212736)\
+# $rust\
+# $golang\
+# $nodejs\
+# $php\
+# [](fg:#212736 bg:#1d2230)\
+# $time\
+# [ ](fg:#1d2230)\
+# \n$character"""
+#
+# [directory]
+# style = "fg:#e3e5e5 bg:#769ff0"
+# format = "[ $path ]($style)"
+# truncation_length = 3
+# truncation_symbol = "…/"
+#
+# [directory.substitutions]
+# "Documents" = " Docs"
+# "Downloads" = " "
+# "Music" = " "
+# "Pictures" = " "
+#
+# [git_branch]
+# symbol = ""
+# style = "bg:#394260"
+# format = '[[ $symbol $branch ](fg:#769ff0 bg:#394260)]($style)'
+#
+# [git_status]
+# style = "bg:#394260"
+# format = '[[($all_status$ahead_behind )](fg:#769ff0 bg:#394260)]($style)'
+#
+# [nodejs]
+# symbol = ""
+# style = "bg:#212736"
+# format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+#
+# [rust]
+# symbol = ""
+# style = "bg:#212736"
+# format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+#
+# [golang]
+# symbol = "ﳑ"
+# style = "bg:#212736"
+# format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+#
+# [php]
+# symbol = ""
+# style = "bg:#212736"
+# format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+#
+# [time]
+# disabled = true
+# time_format = "%R" # Hour:Minute Format
+# style = "bg:#1d2230"
+# format = '[[  $time ](fg:#a0a9cb bg:#1d2230)]($style)'
+
